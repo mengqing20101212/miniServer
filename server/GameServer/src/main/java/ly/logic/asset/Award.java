@@ -75,15 +75,18 @@ public final class Award {
     public Award award(Player player, ChangeReason reason) {
         Objects.requireNonNull(reason);
         requireUnexecuted();
-        try (ly.db.PersistenceScope scope = ly.db.PersistenceScope.open()) {
+        ly.db.PersistenceScope.joinOrStartTransaction(() -> {
             HeroModule module =
                     (HeroModule) player.getPlayerData().getModule(ModuleEnum.HERO_MODULE);
             Map<Integer, Long> amounts = new LinkedHashMap<>(resources);
             List<Integer> newHeroes = resolveHeroRewards(module, amounts);
             for (Map.Entry<Integer, Long> resource : amounts.entrySet())
                 Math.addExact(Consume.resource(player).getResource(resource.getKey()), resource.getValue());
+            ly.db.PersistenceScope.recordUndo(() -> executed = false);
             executed = true;
-            for (int hero : newHeroes) module.addHero(hero);
+            for (int hero : newHeroes) {
+                if (module.addHero(hero) == null) throw new IllegalStateException("英雄添加失败");
+            }
             for (Map.Entry<Integer, Long> resource : amounts.entrySet())
                 Consume.resource(player).addResource(resource.getKey(), resource.getValue());
             if (!newHeroes.isEmpty() && player.getGamePlayer() != null) {
@@ -97,7 +100,8 @@ public final class Award {
                                     player.getPlayerId(),
                                     reason,
                                     changes));
-        }
+            return true;
+        });
         return this;
     }
 

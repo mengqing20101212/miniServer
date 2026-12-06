@@ -41,6 +41,7 @@ public final class PlayerHeroEntry extends AbstractEntry {
 
     public void setId(Long value) {
         checkPrimaryKeyChange(id, value);
+        beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
         id = value;
     }
 
@@ -53,6 +54,7 @@ public final class PlayerHeroEntry extends AbstractEntry {
         if (java.util.Objects.equals(playerId, value)) {
             return;
         }
+        beforeChange(this, 1, this.playerId, (entry, old) -> entry.playerId = old);
         autoAddCurVersion();
         playerId = value;
         markFieldDirty(0);
@@ -67,6 +69,7 @@ public final class PlayerHeroEntry extends AbstractEntry {
         if (java.util.Objects.equals(heroId, value)) {
             return;
         }
+        beforeChange(this, 2, this.heroId, (entry, old) -> entry.heroId = old);
         autoAddCurVersion();
         heroId = value;
         markFieldDirty(1);
@@ -80,6 +83,7 @@ public final class PlayerHeroEntry extends AbstractEntry {
         if (java.util.Objects.equals(level, value)) {
             return;
         }
+        beforeChange(this, 3, this.level, (entry, old) -> entry.level = old);
         autoAddCurVersion();
         level = value;
         markFieldDirty(2);
@@ -93,6 +97,7 @@ public final class PlayerHeroEntry extends AbstractEntry {
         if (java.util.Objects.equals(star, value)) {
             return;
         }
+        beforeChange(this, 4, this.star, (entry, old) -> entry.star = old);
         autoAddCurVersion();
         star = value;
         markFieldDirty(3);
@@ -106,6 +111,7 @@ public final class PlayerHeroEntry extends AbstractEntry {
         if (java.util.Objects.equals(awaken, value)) {
             return;
         }
+        beforeChange(this, 5, this.awaken, (entry, old) -> entry.awaken = old);
         autoAddCurVersion();
         awaken = value;
         markFieldDirty(4);
@@ -119,6 +125,7 @@ public final class PlayerHeroEntry extends AbstractEntry {
         if (java.util.Objects.equals(exp, value)) {
             return;
         }
+        beforeChange(this, 6, this.exp, (entry, old) -> entry.exp = old);
         autoAddCurVersion();
         exp = value;
         markFieldDirty(5);

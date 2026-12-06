@@ -81,6 +81,7 @@ public class PlayerData {
     }
 
     public void registerNewEntity(AbstractEntry entry) {
+        if (PersistenceScope.isTransactionActive()) PersistenceScope.recordUndo(() -> entry.bindPersistenceChangeListener(null));
         entry.bindPersistenceChangeListener(() -> changed(entry));
         changed(entry);
     }
@@ -89,11 +90,21 @@ public class PlayerData {
         if (deletedEntities.contains(entry)) {
             throw new IllegalStateException("deletedEntities player entry cannot change");
         }
-        dirtyEntities.add(entry);
+        if (dirtyEntities.add(entry) && PersistenceScope.isTransactionActive()) {
+            PersistenceScope.recordUndo(() -> dirtyEntities.remove(entry));
+        }
         schedulePersistenceFlush();
     }
 
     public void registerDeletedEntity(AbstractEntry entry) {
+        if (PersistenceScope.isTransactionActive()) {
+            boolean wasDirty = dirtyEntities.contains(entry);
+            PersistenceScope.recordUndo(() -> {
+                deletedEntities.remove(entry);
+                if (wasDirty) dirtyEntities.add(entry);
+                entry.bindPersistenceChangeListener(() -> changed(entry));
+            });
+        }
         entry.bindPersistenceChangeListener(
                 () -> {
                     throw new IllegalStateException("deletedEntities player entry cannot change");
@@ -145,6 +156,7 @@ public class PlayerData {
     }
 
     private void persistPendingChanges() {
+        if (PersistenceScope.isTransactionActive()) throw new IllegalStateException("玩家事务中禁止提前保存");
         java.util.List<AbstractEntry> saves = new java.util.ArrayList<>(dirtyEntities);
         java.util.List<AbstractEntry> deletes = new java.util.ArrayList<>(deletedEntities);
         java.util.List<AbstractModule> blobs = new java.util.ArrayList<>();

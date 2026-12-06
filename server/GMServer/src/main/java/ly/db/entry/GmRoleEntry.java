@@ -59,6 +59,7 @@ public class GmRoleEntry extends AbstractEntry {
  public void setId(Long Id) {
     checkPrimaryKeyChange(this.id, Id);
     if (java.util.Objects.deepEquals(this.id, Id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = Id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -68,6 +69,7 @@ public class GmRoleEntry extends AbstractEntry {
   }
  public void setName(String Name) {
     if (java.util.Objects.deepEquals(this.name, Name)) { return; }
+    beforeChange(this, 1, this.name, (entry, old) -> entry.name = old);
     this.name = Name;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -77,6 +79,7 @@ public class GmRoleEntry extends AbstractEntry {
   }
  public void setDescription(String Description) {
     if (java.util.Objects.deepEquals(this.description, Description)) { return; }
+    beforeChange(this, 2, this.description, (entry, old) -> entry.description = old);
     this.description = Description;
     autoAddCurVersion();
     markFieldDirty(2);

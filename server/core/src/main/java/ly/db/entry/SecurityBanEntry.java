@@ -94,6 +94,7 @@ public class SecurityBanEntry extends AbstractEntry {
   public void setId(Long id) {
     checkPrimaryKeyChange(this.id, id);
     if (java.util.Objects.deepEquals(this.id, id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -105,6 +106,7 @@ public class SecurityBanEntry extends AbstractEntry {
 
   public void setBanType(Integer banType) {
     if (java.util.Objects.deepEquals(this.ban_type, banType)) { return; }
+    beforeChange(this, 1, this.ban_type, (entry, old) -> entry.ban_type = old);
     this.ban_type = banType;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -116,6 +118,7 @@ public class SecurityBanEntry extends AbstractEntry {
 
   public void setTarget(String target) {
     if (java.util.Objects.deepEquals(this.target, target)) { return; }
+    beforeChange(this, 2, this.target, (entry, old) -> entry.target = old);
     this.target = target;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -127,6 +130,7 @@ public class SecurityBanEntry extends AbstractEntry {
 
   public void setReason(String reason) {
     if (java.util.Objects.deepEquals(this.reason, reason)) { return; }
+    beforeChange(this, 3, this.reason, (entry, old) -> entry.reason = old);
     this.reason = reason;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -138,6 +142,7 @@ public class SecurityBanEntry extends AbstractEntry {
 
   public void setSource(Integer source) {
     if (java.util.Objects.deepEquals(this.source, source)) { return; }
+    beforeChange(this, 4, this.source, (entry, old) -> entry.source = old);
     this.source = source;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -149,6 +154,7 @@ public class SecurityBanEntry extends AbstractEntry {
 
   public void setStatus(Integer status) {
     if (java.util.Objects.deepEquals(this.status, status)) { return; }
+    beforeChange(this, 5, this.status, (entry, old) -> entry.status = old);
     this.status = status;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -160,6 +166,7 @@ public class SecurityBanEntry extends AbstractEntry {
 
   public void setStartTime(java.time.LocalDateTime startTime) {
     if (java.util.Objects.deepEquals(this.start_time, startTime)) { return; }
+    beforeChange(this, 6, this.start_time, (entry, old) -> entry.start_time = old);
     this.start_time = startTime;
     autoAddCurVersion();
     markFieldDirty(6);
@@ -171,6 +178,7 @@ public class SecurityBanEntry extends AbstractEntry {
 
   public void setEndTime(java.time.LocalDateTime endTime) {
     if (java.util.Objects.deepEquals(this.end_time, endTime)) { return; }
+    beforeChange(this, 7, this.end_time, (entry, old) -> entry.end_time = old);
     this.end_time = endTime;
     autoAddCurVersion();
     markFieldDirty(7);
@@ -182,6 +190,7 @@ public class SecurityBanEntry extends AbstractEntry {
 
   public void setOperator(String operator) {
     if (java.util.Objects.deepEquals(this.operator, operator)) { return; }
+    beforeChange(this, 8, this.operator, (entry, old) -> entry.operator = old);
     this.operator = operator;
     autoAddCurVersion();
     markFieldDirty(8);
@@ -193,6 +202,7 @@ public class SecurityBanEntry extends AbstractEntry {
 
   public void setCreateTime(java.time.LocalDateTime createTime) {
     if (java.util.Objects.deepEquals(this.create_time, createTime)) { return; }
+    beforeChange(this, 9, this.create_time, (entry, old) -> entry.create_time = old);
     this.create_time = createTime;
     autoAddCurVersion();
     markFieldDirty(9);
@@ -204,6 +214,7 @@ public class SecurityBanEntry extends AbstractEntry {
 
   public void setUpdateTime(java.time.LocalDateTime updateTime) {
     if (java.util.Objects.deepEquals(this.update_time, updateTime)) { return; }
+    beforeChange(this, 10, this.update_time, (entry, old) -> entry.update_time = old);
     this.update_time = updateTime;
     autoAddCurVersion();
     markFieldDirty(10);

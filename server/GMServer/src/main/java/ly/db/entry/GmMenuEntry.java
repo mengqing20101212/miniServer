@@ -79,6 +79,7 @@ public class GmMenuEntry extends AbstractEntry {
  public void setId(Long Id) {
     checkPrimaryKeyChange(this.id, Id);
     if (java.util.Objects.deepEquals(this.id, Id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = Id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -88,6 +89,7 @@ public class GmMenuEntry extends AbstractEntry {
   }
  public void setName(String Name) {
     if (java.util.Objects.deepEquals(this.name, Name)) { return; }
+    beforeChange(this, 1, this.name, (entry, old) -> entry.name = old);
     this.name = Name;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -97,6 +99,7 @@ public class GmMenuEntry extends AbstractEntry {
   }
  public void setPermission(String Permission) {
     if (java.util.Objects.deepEquals(this.permission, Permission)) { return; }
+    beforeChange(this, 2, this.permission, (entry, old) -> entry.permission = old);
     this.permission = Permission;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -106,6 +109,7 @@ public class GmMenuEntry extends AbstractEntry {
   }
  public void setParentId(Long ParentId) {
     if (java.util.Objects.deepEquals(this.parent_id, ParentId)) { return; }
+    beforeChange(this, 3, this.parent_id, (entry, old) -> entry.parent_id = old);
     this.parent_id = ParentId;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -115,6 +119,7 @@ public class GmMenuEntry extends AbstractEntry {
   }
  public void setPath(String Path) {
     if (java.util.Objects.deepEquals(this.path, Path)) { return; }
+    beforeChange(this, 4, this.path, (entry, old) -> entry.path = old);
     this.path = Path;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -124,6 +129,7 @@ public class GmMenuEntry extends AbstractEntry {
   }
  public void setIcon(String Icon) {
     if (java.util.Objects.deepEquals(this.icon, Icon)) { return; }
+    beforeChange(this, 5, this.icon, (entry, old) -> entry.icon = old);
     this.icon = Icon;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -133,6 +139,7 @@ public class GmMenuEntry extends AbstractEntry {
   }
  public void setSortOrder(Integer SortOrder) {
     if (java.util.Objects.deepEquals(this.sort_order, SortOrder)) { return; }
+    beforeChange(this, 6, this.sort_order, (entry, old) -> entry.sort_order = old);
     this.sort_order = SortOrder;
     autoAddCurVersion();
     markFieldDirty(6);

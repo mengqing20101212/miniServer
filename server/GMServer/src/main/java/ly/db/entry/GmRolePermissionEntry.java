@@ -59,6 +59,7 @@ public class GmRolePermissionEntry extends AbstractEntry {
  public void setId(Long Id) {
     checkPrimaryKeyChange(this.id, Id);
     if (java.util.Objects.deepEquals(this.id, Id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = Id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -68,6 +69,7 @@ public class GmRolePermissionEntry extends AbstractEntry {
   }
  public void setRoleId(Long RoleId) {
     if (java.util.Objects.deepEquals(this.role_id, RoleId)) { return; }
+    beforeChange(this, 1, this.role_id, (entry, old) -> entry.role_id = old);
     this.role_id = RoleId;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -77,6 +79,7 @@ public class GmRolePermissionEntry extends AbstractEntry {
   }
  public void setPermission(String Permission) {
     if (java.util.Objects.deepEquals(this.permission, Permission)) { return; }
+    beforeChange(this, 2, this.permission, (entry, old) -> entry.permission = old);
     this.permission = Permission;
     autoAddCurVersion();
     markFieldDirty(2);

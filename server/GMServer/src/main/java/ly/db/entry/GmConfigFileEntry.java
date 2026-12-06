@@ -52,6 +52,7 @@ public class GmConfigFileEntry extends AbstractEntry {
   public void setId(Long id) {
     checkPrimaryKeyChange(this.id, id);
     if (java.util.Objects.deepEquals(this.id, id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -63,6 +64,7 @@ public class GmConfigFileEntry extends AbstractEntry {
 
   public void setVersion(String version) {
     if (java.util.Objects.deepEquals(this.version, version)) { return; }
+    beforeChange(this, 1, this.version, (entry, old) -> entry.version = old);
     this.version = version;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -74,6 +76,7 @@ public class GmConfigFileEntry extends AbstractEntry {
 
   public void setFileName(String fileName) {
     if (java.util.Objects.deepEquals(this.file_name, fileName)) { return; }
+    beforeChange(this, 2, this.file_name, (entry, old) -> entry.file_name = old);
     this.file_name = fileName;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -85,6 +88,7 @@ public class GmConfigFileEntry extends AbstractEntry {
 
   public void setContent(String content) {
     if (java.util.Objects.deepEquals(this.content, content)) { return; }
+    beforeChange(this, 3, this.content, (entry, old) -> entry.content = old);
     this.content = content;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -96,6 +100,7 @@ public class GmConfigFileEntry extends AbstractEntry {
 
   public void setContentMd5(String contentMd5) {
     if (java.util.Objects.deepEquals(this.content_md5, contentMd5)) { return; }
+    beforeChange(this, 4, this.content_md5, (entry, old) -> entry.content_md5 = old);
     this.content_md5 = contentMd5;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -107,6 +112,7 @@ public class GmConfigFileEntry extends AbstractEntry {
 
   public void setFileSize(Integer fileSize) {
     if (java.util.Objects.deepEquals(this.file_size, fileSize)) { return; }
+    beforeChange(this, 5, this.file_size, (entry, old) -> entry.file_size = old);
     this.file_size = fileSize;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -118,6 +124,7 @@ public class GmConfigFileEntry extends AbstractEntry {
 
   public void setCreateTime(LocalDateTime createTime) {
     if (java.util.Objects.deepEquals(this.create_time, createTime)) { return; }
+    beforeChange(this, 6, this.create_time, (entry, old) -> entry.create_time = old);
     this.create_time = createTime;
     autoAddCurVersion();
     markFieldDirty(6);
@@ -129,6 +136,7 @@ public class GmConfigFileEntry extends AbstractEntry {
 
   public void setUpdateTime(LocalDateTime updateTime) {
     if (java.util.Objects.deepEquals(this.update_time, updateTime)) { return; }
+    beforeChange(this, 7, this.update_time, (entry, old) -> entry.update_time = old);
     this.update_time = updateTime;
     autoAddCurVersion();
     markFieldDirty(7);

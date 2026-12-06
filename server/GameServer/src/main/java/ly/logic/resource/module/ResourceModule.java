@@ -1,6 +1,8 @@
 package ly.logic.resource.module;
 
+import ly.db.entry.PlayerResourceEntry;
 import ly.logic.player.AbstractModule;
+import ly.db.TransactionMap;
 import ly.logic.player.event.PlayerEventParam;
 import ly.logic.player.event.PlayerEventType;
 import ly.proto.Resource;
@@ -10,11 +12,11 @@ import java.util.List;
 
 /** 资源模块 */
 public class ResourceModule extends AbstractModule {
-    private final java.util.Map<Integer, ly.db.entry.PlayerResourceEntry> resources =
-            new java.util.HashMap<>();
+    private final java.util.Map<Integer, PlayerResourceEntry> resources =
+            new TransactionMap<>();
 
     private final java.util.Map<Integer, Long> pendingNotifications =
-            new java.util.LinkedHashMap<>();
+            new TransactionMap<>();
 
     @Override
     protected boolean usesBlobPersistence() {
@@ -23,7 +25,7 @@ public class ResourceModule extends AbstractModule {
 
     @Override
     public void onLoadData() {
-        for (ly.db.entry.PlayerResourceEntry entry : player.getPlayerData().loadResourceEntries()) {
+        for (PlayerResourceEntry entry : player.getPlayerData().loadResourceEntries()) {
             resources.put(entry.getResourceType(), entry);
             player.getPlayerData().registerLoadedEntity(entry);
         }
@@ -47,9 +49,9 @@ public class ResourceModule extends AbstractModule {
         if (amount <= 0) return false;
         long current = getResource(resourceType);
         long next = Math.addExact(current, amount);
-        ly.db.entry.PlayerResourceEntry entry = resources.get(resourceType);
+        PlayerResourceEntry entry = resources.get(resourceType);
         if (entry == null) {
-            entry = new ly.db.entry.PlayerResourceEntry();
+            entry = new PlayerResourceEntry();
             entry.setPlayerId(player.getPlayerId());
             entry.setResourceType(resourceType);
             entry.setAmount(next);
@@ -76,7 +78,7 @@ public class ResourceModule extends AbstractModule {
 
     /** 获取资源数量 */
     public long getResource(int resourceType) {
-        ly.db.entry.PlayerResourceEntry entry = resources.get(resourceType);
+        PlayerResourceEntry entry = resources.get(resourceType);
         return entry == null ? 0L : entry.getAmount();
     }
 

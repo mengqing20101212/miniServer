@@ -15,6 +15,12 @@ public class SlgModuleTest {
         player.setPlayerData(new PlayerData(entry, new PlayerDataTestFactory.MemoryStore()));
         ResourceModule resources = new ResourceModule(); resources.init(player);
         SlgModule slg = new SlgModule(); slg.init(player);
+        assertFalse(PersistenceScope.runTransaction(() -> {
+            slg.settle(7, 1, 100);
+            return false;
+        }));
+        assertEquals(0, resources.getResource(1));
+        assertTrue(slg.settledMarches.isEmpty());
         try (PersistenceScope scope = PersistenceScope.open()) {
             slg.settle(7, 1, 100);
             slg.settle(7, 1, 100);

@@ -79,6 +79,7 @@ public class GmAdminEntry extends AbstractEntry {
  public void setId(Long Id) {
     checkPrimaryKeyChange(this.id, Id);
     if (java.util.Objects.deepEquals(this.id, Id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = Id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -88,6 +89,7 @@ public class GmAdminEntry extends AbstractEntry {
   }
  public void setUsername(String Username) {
     if (java.util.Objects.deepEquals(this.username, Username)) { return; }
+    beforeChange(this, 1, this.username, (entry, old) -> entry.username = old);
     this.username = Username;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -97,6 +99,7 @@ public class GmAdminEntry extends AbstractEntry {
   }
  public void setPassword(String Password) {
     if (java.util.Objects.deepEquals(this.password, Password)) { return; }
+    beforeChange(this, 2, this.password, (entry, old) -> entry.password = old);
     this.password = Password;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -106,6 +109,7 @@ public class GmAdminEntry extends AbstractEntry {
   }
  public void setRoleId(Long RoleId) {
     if (java.util.Objects.deepEquals(this.role_id, RoleId)) { return; }
+    beforeChange(this, 3, this.role_id, (entry, old) -> entry.role_id = old);
     this.role_id = RoleId;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -115,6 +119,7 @@ public class GmAdminEntry extends AbstractEntry {
   }
  public void setStatus(Byte Status) {
     if (java.util.Objects.deepEquals(this.status, Status)) { return; }
+    beforeChange(this, 4, this.status, (entry, old) -> entry.status = old);
     this.status = Status;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -124,6 +129,7 @@ public class GmAdminEntry extends AbstractEntry {
   }
  public void setCreateTime(java.time.LocalDateTime CreateTime) {
     if (java.util.Objects.deepEquals(this.create_time, CreateTime)) { return; }
+    beforeChange(this, 5, this.create_time, (entry, old) -> entry.create_time = old);
     this.create_time = CreateTime;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -133,6 +139,7 @@ public class GmAdminEntry extends AbstractEntry {
   }
  public void setUpdateTime(java.time.LocalDateTime UpdateTime) {
     if (java.util.Objects.deepEquals(this.update_time, UpdateTime)) { return; }
+    beforeChange(this, 6, this.update_time, (entry, old) -> entry.update_time = old);
     this.update_time = UpdateTime;
     autoAddCurVersion();
     markFieldDirty(6);

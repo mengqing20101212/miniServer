@@ -50,6 +50,7 @@ public class ShareEnumConfigEntry extends AbstractEntry {
  public void setId(Long Id) {
     checkPrimaryKeyChange(this.id, Id);
     if (java.util.Objects.deepEquals(this.id, Id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = Id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -59,6 +60,7 @@ public class ShareEnumConfigEntry extends AbstractEntry {
   }
  public void setCode(String Code) {
     if (java.util.Objects.deepEquals(this.code, Code)) { return; }
+    beforeChange(this, 1, this.code, (entry, old) -> entry.code = old);
     this.code = Code;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -68,6 +70,7 @@ public class ShareEnumConfigEntry extends AbstractEntry {
   }
  public void setName(String Name) {
     if (java.util.Objects.deepEquals(this.name, Name)) { return; }
+    beforeChange(this, 2, this.name, (entry, old) -> entry.name = old);
     this.name = Name;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -77,6 +80,7 @@ public class ShareEnumConfigEntry extends AbstractEntry {
   }
  public void setConfigDesc(String ConfigDesc) {
     if (java.util.Objects.deepEquals(this.config_desc, ConfigDesc)) { return; }
+    beforeChange(this, 3, this.config_desc, (entry, old) -> entry.config_desc = old);
     this.config_desc = ConfigDesc;
     autoAddCurVersion();
     markFieldDirty(3);

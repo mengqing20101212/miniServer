@@ -96,40 +96,95 @@ public final class SceneMarchEntry extends AbstractEntry {
   public Long getId() { return id; }
   public void setId(Long id) {
     checkPrimaryKeyChange(this.id, id); if (java.util.Objects.deepEquals(this.id, id)) { return; }
-    this.id = id; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
+    this.id = id;
+  }
   public String getSceneId() { return sceneId; }
-  public void setSceneId(String value) { sceneId = value; changed(0); }
+  public void setSceneId(String value) {
+    beforeChange(this, 1, this.sceneId, (entry, old) -> entry.sceneId = old);
+    sceneId = value;
+    changed(0);
+  }
   public Long getMarchId() { return marchId; }
-  public void setMarchId(Long value) { marchId = value; changed(1); }
+  public void setMarchId(Long value) {
+    beforeChange(this, 2, this.marchId, (entry, old) -> entry.marchId = old);
+    marchId = value;
+    changed(1);
+  }
   public Long getOwnerPlayerId() { return ownerPlayerId; }
-  public void setOwnerPlayerId(Long value) { ownerPlayerId = value; changed(2); }
+  public void setOwnerPlayerId(Long value) {
+    beforeChange(this, 3, this.ownerPlayerId, (entry, old) -> entry.ownerPlayerId = old);
+    ownerPlayerId = value;
+    changed(2);
+  }
   public Long getAllianceId() { return allianceId; }
-  public void setAllianceId(Long value) { allianceId = value; changed(3); }
+  public void setAllianceId(Long value) {
+    beforeChange(this, 4, this.allianceId, (entry, old) -> entry.allianceId = old);
+    allianceId = value;
+    changed(3);
+  }
   public Integer getCurrentX() { return currentX; }
-  public void setCurrentX(Integer value) { currentX = value; changed(4); }
+  public void setCurrentX(Integer value) {
+    beforeChange(this, 5, this.currentX, (entry, old) -> entry.currentX = old);
+    currentX = value;
+    changed(4);
+  }
   public Integer getCurrentY() { return currentY; }
-  public void setCurrentY(Integer value) { currentY = value; changed(5); }
+  public void setCurrentY(Integer value) {
+    beforeChange(this, 6, this.currentY, (entry, old) -> entry.currentY = old);
+    currentY = value;
+    changed(5);
+  }
   public Integer getMarchStatus() { return marchStatus; }
-  public void setMarchStatus(Integer value) { marchStatus = value; changed(6); }
+  public void setMarchStatus(Integer value) {
+    beforeChange(this, 7, this.marchStatus, (entry, old) -> entry.marchStatus = old);
+    marchStatus = value;
+    changed(6);
+  }
   public Long getArrivalAtMillis() { return arrivalAtMillis; }
-  public void setArrivalAtMillis(Long value) { arrivalAtMillis = value; changed(7); }
+  public void setArrivalAtMillis(Long value) {
+    beforeChange(this, 8, this.arrivalAtMillis, (entry, old) -> entry.arrivalAtMillis = old);
+    arrivalAtMillis = value;
+    changed(7);
+  }
   public Integer getStateVersion() { return stateVersion; }
-  public void setStateVersion(Integer value) { stateVersion = value; changed(8); }
+  public void setStateVersion(Integer value) {
+    beforeChange(this, 9, this.stateVersion, (entry, old) -> entry.stateVersion = old);
+    stateVersion = value;
+    changed(8);
+  }
   public byte[] getSnapshotData() {
     return snapshotData == null ? new byte[0] : Arrays.copyOf(snapshotData, snapshotData.length);
   }
   public void setSnapshotData(byte[] value) {
+    beforeChange(this, 10, this.snapshotData, (entry, old) -> entry.snapshotData = old);
     snapshotData = value == null ? new byte[0] : Arrays.copyOf(value, value.length);
     changed(9);
   }
   public Integer getDataVersion() { return dataVersion; }
-  public void setDataVersion(Integer value) { dataVersion = value; changed(10); }
+  public void setDataVersion(Integer value) {
+    beforeChange(this, 11, this.dataVersion, (entry, old) -> entry.dataVersion = old);
+    dataVersion = value;
+    changed(10);
+  }
   public Long getRevision() { return revision; }
-  public void setRevision(Long value) { revision = value; changed(11); }
+  public void setRevision(Long value) {
+    beforeChange(this, 12, this.revision, (entry, old) -> entry.revision = old);
+    revision = value;
+    changed(11);
+  }
   public Integer getDeleted() { return deleted; }
-  public void setDeleted(Integer value) { deleted = value; changed(12); }
+  public void setDeleted(Integer value) {
+    beforeChange(this, 13, this.deleted, (entry, old) -> entry.deleted = old);
+    deleted = value;
+    changed(12);
+  }
   public LocalDateTime getUpdateTime() { return updateTime; }
-  public void setUpdateTime(LocalDateTime value) { updateTime = value; changed(13); }
+  public void setUpdateTime(LocalDateTime value) {
+    beforeChange(this, 14, this.updateTime, (entry, old) -> entry.updateTime = old);
+    updateTime = value;
+    changed(13);
+  }
 
   private void changed(int fieldIndex) {
     autoAddCurVersion();

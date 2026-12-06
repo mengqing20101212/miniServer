@@ -94,6 +94,7 @@ public class GmOperationLogEntry extends AbstractEntry {
  public void setId(Long Id) {
     checkPrimaryKeyChange(this.id, Id);
     if (java.util.Objects.deepEquals(this.id, Id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = Id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -103,6 +104,7 @@ public class GmOperationLogEntry extends AbstractEntry {
   }
  public void setAdminId(Long AdminId) {
     if (java.util.Objects.deepEquals(this.admin_id, AdminId)) { return; }
+    beforeChange(this, 1, this.admin_id, (entry, old) -> entry.admin_id = old);
     this.admin_id = AdminId;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -112,6 +114,7 @@ public class GmOperationLogEntry extends AbstractEntry {
   }
  public void setUsername(String Username) {
     if (java.util.Objects.deepEquals(this.username, Username)) { return; }
+    beforeChange(this, 2, this.username, (entry, old) -> entry.username = old);
     this.username = Username;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -121,6 +124,7 @@ public class GmOperationLogEntry extends AbstractEntry {
   }
  public void setAction(String Action) {
     if (java.util.Objects.deepEquals(this.action, Action)) { return; }
+    beforeChange(this, 3, this.action, (entry, old) -> entry.action = old);
     this.action = Action;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -130,6 +134,7 @@ public class GmOperationLogEntry extends AbstractEntry {
   }
  public void setTargetType(String TargetType) {
     if (java.util.Objects.deepEquals(this.target_type, TargetType)) { return; }
+    beforeChange(this, 4, this.target_type, (entry, old) -> entry.target_type = old);
     this.target_type = TargetType;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -139,6 +144,7 @@ public class GmOperationLogEntry extends AbstractEntry {
   }
  public void setTargetId(String TargetId) {
     if (java.util.Objects.deepEquals(this.target_id, TargetId)) { return; }
+    beforeChange(this, 5, this.target_id, (entry, old) -> entry.target_id = old);
     this.target_id = TargetId;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -148,6 +154,7 @@ public class GmOperationLogEntry extends AbstractEntry {
   }
  public void setDetail(String Detail) {
     if (java.util.Objects.deepEquals(this.detail, Detail)) { return; }
+    beforeChange(this, 6, this.detail, (entry, old) -> entry.detail = old);
     this.detail = Detail;
     autoAddCurVersion();
     markFieldDirty(6);
@@ -157,6 +164,7 @@ public class GmOperationLogEntry extends AbstractEntry {
   }
  public void setIp(String Ip) {
     if (java.util.Objects.deepEquals(this.ip, Ip)) { return; }
+    beforeChange(this, 7, this.ip, (entry, old) -> entry.ip = old);
     this.ip = Ip;
     autoAddCurVersion();
     markFieldDirty(7);
@@ -166,6 +174,7 @@ public class GmOperationLogEntry extends AbstractEntry {
   }
  public void setResult(String Result) {
     if (java.util.Objects.deepEquals(this.result, Result)) { return; }
+    beforeChange(this, 8, this.result, (entry, old) -> entry.result = old);
     this.result = Result;
     autoAddCurVersion();
     markFieldDirty(8);
@@ -175,6 +184,7 @@ public class GmOperationLogEntry extends AbstractEntry {
   }
  public void setCreatedAt(java.time.LocalDateTime CreatedAt) {
     if (java.util.Objects.deepEquals(this.created_at, CreatedAt)) { return; }
+    beforeChange(this, 9, this.created_at, (entry, old) -> entry.created_at = old);
     this.created_at = CreatedAt;
     autoAddCurVersion();
     markFieldDirty(9);

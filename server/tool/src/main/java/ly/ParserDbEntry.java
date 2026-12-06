@@ -83,7 +83,7 @@ public class ParserDbEntry {
   HikariDataSource dataSource;
   List<TableInfo> tables = new ArrayList<TableInfo>();
 
-  class FiledInfo {
+  class FieldInfo {
     String name;
     Object type;
     Object javaType;
@@ -92,7 +92,7 @@ public class ParserDbEntry {
 
     @Override
     public String toString() {
-      return "FiledInfo{"
+      return "FieldInfo{"
           + "name='"
           + name
           + '\''
@@ -112,22 +112,27 @@ public class ParserDbEntry {
   class TableInfo {
     String javaName;
     String tableName;
-    FiledInfo key;
+    FieldInfo key;
 
     /** 所有的字段 */
-    List<FiledInfo> fields = new ArrayList<>();
+    List<FieldInfo> fields = new ArrayList<>();
 
     /** key 索引 ，value 索引关联的字段 */
-    Map<String, List<FiledInfo>> indexFiledMap = new HashMap<>();
+    Map<String, List<FieldInfo>> indexFieldMap = new HashMap<>();
 
-    public void addField(FiledInfo fieldInfo) {
-      for (FiledInfo field : fields) {
+    public void addField(FieldInfo fieldInfo) {
+      for (FieldInfo field : fields) {
         if (field.name.equals(fieldInfo.name)) {
           return;
         }
       }
       fields.add(fieldInfo);
     }
+  }
+
+  static String undoStatement(String fieldName, int fieldIndex) {
+    return "beforeChange(this, " + fieldIndex + ", this." + fieldName
+        + ", (entry, old) -> entry." + fieldName + " = old);";
   }
 
   public void parser() {
@@ -309,7 +314,7 @@ public class ParserDbEntry {
           String targetFileName = absPath(targetDir) + File.separator + table.javaName + "Entry.java";
           File file = new File(targetFileName);
           String methodStr = "";
-          String filedStr = "";
+          String fieldDeclarations = "";
           String toStringStr = "";
           String dirtyFieldInit = "";
           String extractStr = "";
@@ -319,36 +324,37 @@ public class ParserDbEntry {
             file.delete();
           }
           for (int fieldIndex = 0; fieldIndex < table.fields.size(); fieldIndex++) {
-            FiledInfo field = table.fields.get(fieldIndex);
+            FieldInfo field = table.fields.get(fieldIndex);
             if (StringUtil.isNotBlank(field.desc)) {
-              filedStr += "\n\n  /**" + field.desc + "*/";
+              fieldDeclarations += "\n\n  /**" + field.desc + "*/";
             }
             if (field == table.key) {
-              filedStr += "\n  @DbMeta.DbMasterKey(name=\"" + field.name + "\"";
+              fieldDeclarations += "\n  @DbMeta.DbMasterKey(name=\"" + field.name + "\"";
               if (field.autoIncrement) {
-                filedStr += ", autoIncrement=true";
+                fieldDeclarations += ", autoIncrement=true";
               }
-              filedStr += ")";
+              fieldDeclarations += ")";
             }
-            filedStr += "\n  @DbMeta.DbField(name=\"" + field.name + "\")";
-            filedStr += "\n  private " + field.javaType + " " + field.name + ";";
+            fieldDeclarations += "\n  @DbMeta.DbField(name=\"" + field.name + "\")";
+            fieldDeclarations += "\n  private " + field.javaType + " " + field.name + ";";
             dirtyFieldInit += "\n        \"" + field.name + "\",";
 
-            String filedName = toCamelCase(field.name);
+            String accessorName = toCamelCase(field.name);
             methodStr +=
                 " public void set"
-                    + filedName
+                    + accessorName
                     + "("
                     + field.javaType
                     + " "
-                    + filedName
+                    + accessorName
                     + ") {\n"
-                    + (field == table.key ? "    checkPrimaryKeyChange(this." + field.name + ", " + filedName + ");\n" : "")
-                    + "    if (java.util.Objects.deepEquals(this." + field.name + ", " + filedName + ")) { return; }\n"
+                    + (field == table.key ? "    checkPrimaryKeyChange(this." + field.name + ", " + accessorName + ");\n" : "")
+                    + "    if (java.util.Objects.deepEquals(this." + field.name + ", " + accessorName + ")) { return; }\n"
+                    + "    " + undoStatement(field.name, fieldIndex) + "\n"
                     + "    this."
                     + field.name
                     + " = "
-                    + filedName
+                    + accessorName
                     + ";\n"
                     + "    autoAddCurVersion();\n"
                     + "    markFieldDirty("
@@ -359,7 +365,7 @@ public class ParserDbEntry {
                 "  public "
                     + field.javaType
                     + " get"
-                    + filedName
+                    + accessorName
                     + "() {\n"
                     + "    return "
                     + field.name
@@ -386,7 +392,7 @@ public class ParserDbEntry {
                       + (dirtyFieldInit.isEmpty()
                           ? "};\n"
                           : dirtyFieldInit + "\n  };\n")
-                      + filedStr
+                      + fieldDeclarations
                       + "\n"
                       + "  public {javaName}Entry() {\n"
                       + "    initDirtyState(DIRTY_FIELDS.length);\n"
@@ -498,7 +504,7 @@ public class ParserDbEntry {
       String isAutoIncrement = columns.getString("IS_AUTOINCREMENT");
       String typeName = columns.getString("TYPE_NAME");
 
-      FiledInfo fieldInfo = new FiledInfo();
+      FieldInfo fieldInfo = new FieldInfo();
       fieldInfo.name = columnName;
       fieldInfo.type = columnType;
       fieldInfo.javaType = mapSqlTypeToJavaType(sqlType, typeName, columnSize);
@@ -633,13 +639,13 @@ public class ParserDbEntry {
       }
       System.out.println("      包含字段: " + columnName);
 
-      List<FiledInfo> indexFields = new ArrayList<>();
-      if (!tableInfo.indexFiledMap.containsKey(indexName)) {
-        tableInfo.indexFiledMap.put(indexName, new ArrayList<>());
+      List<FieldInfo> indexFields = new ArrayList<>();
+      if (!tableInfo.indexFieldMap.containsKey(indexName)) {
+        tableInfo.indexFieldMap.put(indexName, new ArrayList<>());
       }
-      indexFields = tableInfo.indexFiledMap.get(indexName);
-      FiledInfo info = null;
-      for (FiledInfo fieldInfo : tableInfo.fields) {
+      indexFields = tableInfo.indexFieldMap.get(indexName);
+      FieldInfo info = null;
+      for (FieldInfo fieldInfo : tableInfo.fields) {
         if (fieldInfo.name.equals(columnName)) {
           info = fieldInfo;
           break;

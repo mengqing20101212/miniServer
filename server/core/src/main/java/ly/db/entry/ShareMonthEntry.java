@@ -92,6 +92,7 @@ public class ShareMonthEntry extends AbstractEntry {
  public void setId(Long Id) {
     checkPrimaryKeyChange(this.id, Id);
     if (java.util.Objects.deepEquals(this.id, Id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = Id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -101,6 +102,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setCode(String Code) {
     if (java.util.Objects.deepEquals(this.code, Code)) { return; }
+    beforeChange(this, 1, this.code, (entry, old) -> entry.code = old);
     this.code = Code;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -110,6 +112,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setDailyTime(java.time.LocalDate DailyTime) {
     if (java.util.Objects.deepEquals(this.daily_time, DailyTime)) { return; }
+    beforeChange(this, 2, this.daily_time, (entry, old) -> entry.daily_time = old);
     this.daily_time = DailyTime;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -119,6 +122,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setOpen(String Open) {
     if (java.util.Objects.deepEquals(this.open, Open)) { return; }
+    beforeChange(this, 3, this.open, (entry, old) -> entry.open = old);
     this.open = Open;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -128,6 +132,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setHigh(String High) {
     if (java.util.Objects.deepEquals(this.high, High)) { return; }
+    beforeChange(this, 4, this.high, (entry, old) -> entry.high = old);
     this.high = High;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -137,6 +142,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setLow(String Low) {
     if (java.util.Objects.deepEquals(this.low, Low)) { return; }
+    beforeChange(this, 5, this.low, (entry, old) -> entry.low = old);
     this.low = Low;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -146,6 +152,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setClose(String Close) {
     if (java.util.Objects.deepEquals(this.close, Close)) { return; }
+    beforeChange(this, 6, this.close, (entry, old) -> entry.close = old);
     this.close = Close;
     autoAddCurVersion();
     markFieldDirty(6);
@@ -155,6 +162,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setPreclose(String Preclose) {
     if (java.util.Objects.deepEquals(this.preclose, Preclose)) { return; }
+    beforeChange(this, 7, this.preclose, (entry, old) -> entry.preclose = old);
     this.preclose = Preclose;
     autoAddCurVersion();
     markFieldDirty(7);
@@ -164,6 +172,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setVolume(Long Volume) {
     if (java.util.Objects.deepEquals(this.volume, Volume)) { return; }
+    beforeChange(this, 8, this.volume, (entry, old) -> entry.volume = old);
     this.volume = Volume;
     autoAddCurVersion();
     markFieldDirty(8);
@@ -173,6 +182,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setAmount(Long Amount) {
     if (java.util.Objects.deepEquals(this.amount, Amount)) { return; }
+    beforeChange(this, 9, this.amount, (entry, old) -> entry.amount = old);
     this.amount = Amount;
     autoAddCurVersion();
     markFieldDirty(9);
@@ -182,6 +192,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setAdjustflag(Integer Adjustflag) {
     if (java.util.Objects.deepEquals(this.adjustflag, Adjustflag)) { return; }
+    beforeChange(this, 10, this.adjustflag, (entry, old) -> entry.adjustflag = old);
     this.adjustflag = Adjustflag;
     autoAddCurVersion();
     markFieldDirty(10);
@@ -191,6 +202,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setTurn(String Turn) {
     if (java.util.Objects.deepEquals(this.turn, Turn)) { return; }
+    beforeChange(this, 11, this.turn, (entry, old) -> entry.turn = old);
     this.turn = Turn;
     autoAddCurVersion();
     markFieldDirty(11);
@@ -200,6 +212,7 @@ public class ShareMonthEntry extends AbstractEntry {
   }
  public void setPctchg(String Pctchg) {
     if (java.util.Objects.deepEquals(this.pctChg, Pctchg)) { return; }
+    beforeChange(this, 12, this.pctChg, (entry, old) -> entry.pctChg = old);
     this.pctChg = Pctchg;
     autoAddCurVersion();
     markFieldDirty(12);

@@ -33,6 +33,17 @@ public abstract class AbstractEntry implements Serializable {
     if (canSave()) { return allDirtyFieldNames().clone(); }
     return new String[0];
   }
+  /** 生成的 setter 在赋值前调用。直接恢复字段，避免再次触发监听器和脏标记。 */
+  protected static <E extends AbstractEntry, V> void beforeChange(
+      E entry, int field, V previous, java.util.function.BiConsumer<E, V> restore) {
+    UndoLog log = PersistenceScope.currentUndoLog();
+    if (log == null || !log.markFirstWrite(entry, field)) return;
+    long version = entry.changeVersion();
+    log.add(() -> {
+      restore.accept(entry, previous);
+      ((AbstractEntry) entry).curVersion = version;
+    });
+  }
   final long changeVersion() { return curVersion; }
   final void markAccepted(long version) {
     saveVersion = version;

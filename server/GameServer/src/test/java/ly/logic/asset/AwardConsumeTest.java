@@ -107,4 +107,84 @@ public class AwardConsumeTest {
         player.getPlayerData().flushPendingChanges();
         assertEquals(1, store.batches);
     }
+
+    @Test
+    public void exceptionUndoesNestedCostAwardAndCallbacks() {
+        Store store = new Store();
+        Player player = player(store);
+        PlayerData data = player.getPlayerData();
+        ResourceModule resources = resource(player);
+        resources.addResource(1, 10);
+        Award award = Award.create(2, 5);
+        List<String> callbacks = new ArrayList<>();
+        IllegalStateException failure = new IllegalStateException("模拟结算失败");
+        assertSame(failure, assertThrows(IllegalStateException.class, () ->
+                PersistenceScope.runTransaction(() -> {
+                    assertTrue(Consume.create(1, 4).isEnoughAndCost(player, ChangeReason.HERO_UNLOCK));
+                    award.award(player, ChangeReason.QUEST_REWARD);
+                    PersistenceScope.afterFlush(() -> callbacks.add("失败通知"));
+                    throw failure;
+                })));
+        assertEquals(10, resources.getResource(1));
+        assertEquals(0, resources.getResource(2));
+        data.flushPendingChanges();
+        assertEquals(1, store.batches);
+        assertTrue(callbacks.isEmpty());
+        award.award(player, ChangeReason.QUEST_REWARD);
+        assertEquals(5, resources.getResource(2));
+        assertEquals(2, store.batches);
+    }
+
+    @Test
+    public void innerFailurePreservesOuterDirtyValueAndCallback() {
+        Store store = new Store();
+        Player player = player(store);
+        ResourceModule resources = resource(player);
+        List<Integer> callbacks = new ArrayList<>();
+        assertTrue(PersistenceScope.runTransaction(() -> {
+            resources.addResource(1, 10);
+            PersistenceScope.afterFlush(player, () -> callbacks.add(1));
+            assertFalse(PersistenceScope.runTransaction(() -> {
+                resources.addResource(1, 2);
+                resources.deductResource(1, 5);
+                PersistenceScope.afterFlush(player, () -> callbacks.add(2));
+                return false;
+            }));
+            assertEquals(10, resources.getResource(1));
+            assertEquals(0, store.batches);
+            return true;
+        }));
+        assertEquals(List.of(1), callbacks);
+        assertEquals(1, store.batches);
+    }
+
+    @Test
+    public void earlyFlushCannotPublishUncommittedChanges() {
+        Store store = new Store();
+        Player player = player(store);
+        PlayerData data = player.getPlayerData();
+        assertFalse(PersistenceScope.runTransaction(() -> {
+            resource(player).addResource(1, 10);
+            assertThrows(IllegalStateException.class, data::flushPendingChanges);
+            assertThrows(IllegalStateException.class, PersistenceScope::flushCurrent);
+            return false;
+        }));
+        assertEquals(0, store.batches);
+        assertEquals(0, resource(player).getResource(1));
+    }
+
+    @Test
+    public void brokenUndoDoesNotPreventRemainingRestores() {
+        Player player = player(new Store());
+        IllegalArgumentException failure = new IllegalArgumentException("业务失败");
+        assertSame(failure, assertThrows(IllegalArgumentException.class, () ->
+                PersistenceScope.runTransaction(() -> {
+                    resource(player).addResource(1, 10);
+                    PersistenceScope.recordUndo(() -> { throw new IllegalStateException("撤销失败"); });
+                    throw failure;
+                })));
+        assertEquals(1, failure.getSuppressed().length);
+        assertEquals(0, resource(player).getResource(1));
+        assertFalse(PersistenceScope.isTransactionActive());
+    }
 }

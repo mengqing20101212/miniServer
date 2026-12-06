@@ -80,6 +80,7 @@ public class LoginEntry extends AbstractEntry {
  public void setId(Long Id) {
     checkPrimaryKeyChange(this.id, Id);
     if (java.util.Objects.deepEquals(this.id, Id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = Id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -89,6 +90,7 @@ public class LoginEntry extends AbstractEntry {
   }
  public void setAccount(String Account) {
     if (java.util.Objects.deepEquals(this.account, Account)) { return; }
+    beforeChange(this, 1, this.account, (entry, old) -> entry.account = old);
     this.account = Account;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -98,6 +100,7 @@ public class LoginEntry extends AbstractEntry {
   }
  public void setCreateTime(java.time.LocalDateTime CreateTime) {
     if (java.util.Objects.deepEquals(this.create_time, CreateTime)) { return; }
+    beforeChange(this, 2, this.create_time, (entry, old) -> entry.create_time = old);
     this.create_time = CreateTime;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -107,6 +110,7 @@ public class LoginEntry extends AbstractEntry {
   }
  public void setLastLoginTime(java.time.LocalDateTime LastLoginTime) {
     if (java.util.Objects.deepEquals(this.last_login_time, LastLoginTime)) { return; }
+    beforeChange(this, 3, this.last_login_time, (entry, old) -> entry.last_login_time = old);
     this.last_login_time = LastLoginTime;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -116,6 +120,7 @@ public class LoginEntry extends AbstractEntry {
   }
  public void setLastLogoutTime(java.time.LocalDateTime LastLogoutTime) {
     if (java.util.Objects.deepEquals(this.last_logout_time, LastLogoutTime)) { return; }
+    beforeChange(this, 4, this.last_logout_time, (entry, old) -> entry.last_logout_time = old);
     this.last_logout_time = LastLogoutTime;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -125,6 +130,7 @@ public class LoginEntry extends AbstractEntry {
   }
  public void setToken(String Token) {
     if (java.util.Objects.deepEquals(this.token, Token)) { return; }
+    beforeChange(this, 5, this.token, (entry, old) -> entry.token = old);
     this.token = Token;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -134,6 +140,7 @@ public class LoginEntry extends AbstractEntry {
   }
  public void setChannel(String Channel) {
     if (java.util.Objects.deepEquals(this.channel, Channel)) { return; }
+    beforeChange(this, 6, this.channel, (entry, old) -> entry.channel = old);
     this.channel = Channel;
     autoAddCurVersion();
     markFieldDirty(6);
@@ -143,6 +150,7 @@ public class LoginEntry extends AbstractEntry {
   }
  public void setPlayers(String Players) {
     if (java.util.Objects.deepEquals(this.players, Players)) { return; }
+    beforeChange(this, 7, this.players, (entry, old) -> entry.players = old);
     this.players = Players;
     autoAddCurVersion();
     markFieldDirty(7);
@@ -152,6 +160,7 @@ public class LoginEntry extends AbstractEntry {
   }
  public void setAssignedGameServerId(String AssignedGameServerId) {
     if (java.util.Objects.deepEquals(this.assigned_game_server_id, AssignedGameServerId)) { return; }
+    beforeChange(this, 8, this.assigned_game_server_id, (entry, old) -> entry.assigned_game_server_id = old);
     this.assigned_game_server_id = AssignedGameServerId;
     autoAddCurVersion();
     markFieldDirty(8);

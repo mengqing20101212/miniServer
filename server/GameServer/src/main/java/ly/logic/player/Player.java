@@ -221,8 +221,8 @@ public class Player {
 
     /** 主动通知独立于当前客户端请求，Gate 按玩家 ID 分配下行序号。 */
     public void pushMsg(Cmd.CMD cmd, AbstractMessage message) {
-        gamePlayer.getSession().addSendPacket(MessagePacketFactory.createMessagePacket(
-                getPlayerId(), cmd.getNumber(), message, 0, 0));
+        ly.db.PersistenceScope.sendAfterTransaction(false, () -> gamePlayer.getSession().addSendPacket(
+                MessagePacketFactory.createMessagePacket(getPlayerId(), cmd.getNumber(), message, 0, 0)));
     }
 
     public void sendMsg(Cmd.CMD cmd, AbstractMessage message) {

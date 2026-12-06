@@ -102,6 +102,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
   public void setId(Long id) {
     checkPrimaryKeyChange(this.id, id);
     if (java.util.Objects.deepEquals(this.id, id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -113,6 +114,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setEventType(Integer eventType) {
     if (java.util.Objects.deepEquals(this.event_type, eventType)) { return; }
+    beforeChange(this, 1, this.event_type, (entry, old) -> entry.event_type = old);
     this.event_type = eventType;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -124,6 +126,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setServerId(String serverId) {
     if (java.util.Objects.deepEquals(this.server_id, serverId)) { return; }
+    beforeChange(this, 2, this.server_id, (entry, old) -> entry.server_id = old);
     this.server_id = serverId;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -135,6 +138,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setIp(String ip) {
     if (java.util.Objects.deepEquals(this.ip, ip)) { return; }
+    beforeChange(this, 3, this.ip, (entry, old) -> entry.ip = old);
     this.ip = ip;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -146,6 +150,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setAccount(String account) {
     if (java.util.Objects.deepEquals(this.account, account)) { return; }
+    beforeChange(this, 4, this.account, (entry, old) -> entry.account = old);
     this.account = account;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -157,6 +162,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setAccountId(Long accountId) {
     if (java.util.Objects.deepEquals(this.account_id, accountId)) { return; }
+    beforeChange(this, 5, this.account_id, (entry, old) -> entry.account_id = old);
     this.account_id = accountId;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -168,6 +174,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setPlayerId(Long playerId) {
     if (java.util.Objects.deepEquals(this.player_id, playerId)) { return; }
+    beforeChange(this, 6, this.player_id, (entry, old) -> entry.player_id = old);
     this.player_id = playerId;
     autoAddCurVersion();
     markFieldDirty(6);
@@ -179,6 +186,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setCmd(Integer cmd) {
     if (java.util.Objects.deepEquals(this.cmd, cmd)) { return; }
+    beforeChange(this, 7, this.cmd, (entry, old) -> entry.cmd = old);
     this.cmd = cmd;
     autoAddCurVersion();
     markFieldDirty(7);
@@ -190,6 +198,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setSid(Integer sid) {
     if (java.util.Objects.deepEquals(this.sid, sid)) { return; }
+    beforeChange(this, 8, this.sid, (entry, old) -> entry.sid = old);
     this.sid = sid;
     autoAddCurVersion();
     markFieldDirty(8);
@@ -201,6 +210,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setSeq(Integer seq) {
     if (java.util.Objects.deepEquals(this.seq, seq)) { return; }
+    beforeChange(this, 9, this.seq, (entry, old) -> entry.seq = old);
     this.seq = seq;
     autoAddCurVersion();
     markFieldDirty(9);
@@ -212,6 +222,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setReason(String reason) {
     if (java.util.Objects.deepEquals(this.reason, reason)) { return; }
+    beforeChange(this, 10, this.reason, (entry, old) -> entry.reason = old);
     this.reason = reason;
     autoAddCurVersion();
     markFieldDirty(10);
@@ -223,6 +234,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setExtra(String extra) {
     if (java.util.Objects.deepEquals(this.extra, extra)) { return; }
+    beforeChange(this, 11, this.extra, (entry, old) -> entry.extra = old);
     this.extra = extra;
     autoAddCurVersion();
     markFieldDirty(11);
@@ -234,6 +246,7 @@ public class SecurityEventLogEntry extends AbstractEntry {
 
   public void setCreateTime(java.time.LocalDateTime createTime) {
     if (java.util.Objects.deepEquals(this.create_time, createTime)) { return; }
+    beforeChange(this, 12, this.create_time, (entry, old) -> entry.create_time = old);
     this.create_time = createTime;
     autoAddCurVersion();
     markFieldDirty(12);

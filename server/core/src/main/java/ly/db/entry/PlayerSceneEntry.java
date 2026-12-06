@@ -97,6 +97,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
   public void setId(Long id) {
     checkPrimaryKeyChange(this.id, id);
     if (java.util.Objects.deepEquals(this.id, id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = id;
   }
 
@@ -106,6 +107,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setPlayerId(Long playerId) {
     if (java.util.Objects.deepEquals(this.playerId, playerId)) { return; }
+    beforeChange(this, 1, this.playerId, (entry, old) -> entry.playerId = old);
     this.playerId = playerId;
     changed(0);
   }
@@ -116,6 +118,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setSceneId(String sceneId) {
     if (java.util.Objects.deepEquals(this.sceneId, sceneId)) { return; }
+    beforeChange(this, 2, this.sceneId, (entry, old) -> entry.sceneId = old);
     this.sceneId = sceneId;
     changed(1);
   }
@@ -126,6 +129,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setCityObjectId(Long cityObjectId) {
     if (java.util.Objects.deepEquals(this.cityObjectId, cityObjectId)) { return; }
+    beforeChange(this, 3, this.cityObjectId, (entry, old) -> entry.cityObjectId = old);
     this.cityObjectId = cityObjectId;
     changed(2);
   }
@@ -136,6 +140,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setAllianceId(Long allianceId) {
     if (java.util.Objects.deepEquals(this.allianceId, allianceId)) { return; }
+    beforeChange(this, 4, this.allianceId, (entry, old) -> entry.allianceId = old);
     this.allianceId = allianceId;
     changed(3);
   }
@@ -146,6 +151,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setCityX(Integer cityX) {
     if (java.util.Objects.deepEquals(this.cityX, cityX)) { return; }
+    beforeChange(this, 5, this.cityX, (entry, old) -> entry.cityX = old);
     this.cityX = cityX;
     changed(4);
   }
@@ -156,6 +162,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setCityY(Integer cityY) {
     if (java.util.Objects.deepEquals(this.cityY, cityY)) { return; }
+    beforeChange(this, 6, this.cityY, (entry, old) -> entry.cityY = old);
     this.cityY = cityY;
     changed(5);
   }
@@ -166,6 +173,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setCityLevel(Integer cityLevel) {
     if (java.util.Objects.deepEquals(this.cityLevel, cityLevel)) { return; }
+    beforeChange(this, 7, this.cityLevel, (entry, old) -> entry.cityLevel = old);
     this.cityLevel = cityLevel;
     changed(6);
   }
@@ -176,6 +184,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setCityStateVersion(Integer cityStateVersion) {
     if (java.util.Objects.deepEquals(this.cityStateVersion, cityStateVersion)) { return; }
+    beforeChange(this, 8, this.cityStateVersion, (entry, old) -> entry.cityStateVersion = old);
     this.cityStateVersion = cityStateVersion;
     changed(7);
   }
@@ -185,6 +194,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
   }
 
   public void setFogData(byte[] fogData) {
+    beforeChange(this, 9, this.fogData, (entry, old) -> entry.fogData = old);
     this.fogData = fogData == null ? new byte[0] : Arrays.copyOf(fogData, fogData.length);
     changed(8);
   }
@@ -195,6 +205,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setDataVersion(Integer dataVersion) {
     if (java.util.Objects.deepEquals(this.dataVersion, dataVersion)) { return; }
+    beforeChange(this, 10, this.dataVersion, (entry, old) -> entry.dataVersion = old);
     this.dataVersion = dataVersion;
     changed(9);
   }
@@ -205,6 +216,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setRevision(Long revision) {
     if (java.util.Objects.deepEquals(this.revision, revision)) { return; }
+    beforeChange(this, 11, this.revision, (entry, old) -> entry.revision = old);
     this.revision = revision;
     changed(10);
   }
@@ -215,6 +227,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setDeleted(Integer deleted) {
     if (java.util.Objects.deepEquals(this.deleted, deleted)) { return; }
+    beforeChange(this, 12, this.deleted, (entry, old) -> entry.deleted = old);
     this.deleted = deleted;
     changed(11);
   }
@@ -225,6 +238,7 @@ public final class PlayerSceneEntry extends AbstractEntry {
 
   public void setUpdateTime(LocalDateTime updateTime) {
     if (java.util.Objects.deepEquals(this.updateTime, updateTime)) { return; }
+    beforeChange(this, 13, this.updateTime, (entry, old) -> entry.updateTime = old);
     this.updateTime = updateTime;
     changed(12);
   }

@@ -56,6 +56,7 @@ public class RankHistoryEntry extends AbstractEntry {
   public void setId(Long id) {
     checkPrimaryKeyChange(this.id, id);
     if (java.util.Objects.deepEquals(this.id, id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -67,6 +68,7 @@ public class RankHistoryEntry extends AbstractEntry {
 
   public void setRankKey(String rankKey) {
     if (java.util.Objects.deepEquals(this.rank_key, rankKey)) { return; }
+    beforeChange(this, 1, this.rank_key, (entry, old) -> entry.rank_key = old);
     this.rank_key = rankKey;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -78,6 +80,7 @@ public class RankHistoryEntry extends AbstractEntry {
 
   public void setPlayerId(Long playerId) {
     if (java.util.Objects.deepEquals(this.player_id, playerId)) { return; }
+    beforeChange(this, 2, this.player_id, (entry, old) -> entry.player_id = old);
     this.player_id = playerId;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -89,6 +92,7 @@ public class RankHistoryEntry extends AbstractEntry {
 
   public void setScore(Long score) {
     if (java.util.Objects.deepEquals(this.score, score)) { return; }
+    beforeChange(this, 3, this.score, (entry, old) -> entry.score = old);
     this.score = score;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -100,6 +104,7 @@ public class RankHistoryEntry extends AbstractEntry {
 
   public void setScoreTime(Long scoreTime) {
     if (java.util.Objects.deepEquals(this.score_time, scoreTime)) { return; }
+    beforeChange(this, 4, this.score_time, (entry, old) -> entry.score_time = old);
     this.score_time = scoreTime;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -111,6 +116,7 @@ public class RankHistoryEntry extends AbstractEntry {
 
   public void setRankNo(Integer rankNo) {
     if (java.util.Objects.deepEquals(this.rank_no, rankNo)) { return; }
+    beforeChange(this, 5, this.rank_no, (entry, old) -> entry.rank_no = old);
     this.rank_no = rankNo;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -122,6 +128,7 @@ public class RankHistoryEntry extends AbstractEntry {
 
   public void setReward(String reward) {
     if (java.util.Objects.deepEquals(this.reward, reward)) { return; }
+    beforeChange(this, 6, this.reward, (entry, old) -> entry.reward = old);
     this.reward = reward;
     autoAddCurVersion();
     markFieldDirty(6);
@@ -133,6 +140,7 @@ public class RankHistoryEntry extends AbstractEntry {
 
   public void setSettleTime(Long settleTime) {
     if (java.util.Objects.deepEquals(this.settle_time, settleTime)) { return; }
+    beforeChange(this, 7, this.settle_time, (entry, old) -> entry.settle_time = old);
     this.settle_time = settleTime;
     autoAddCurVersion();
     markFieldDirty(7);
@@ -144,6 +152,7 @@ public class RankHistoryEntry extends AbstractEntry {
 
   public void setCreateTime(LocalDateTime createTime) {
     if (java.util.Objects.deepEquals(this.create_time, createTime)) { return; }
+    beforeChange(this, 8, this.create_time, (entry, old) -> entry.create_time = old);
     this.create_time = createTime;
     autoAddCurVersion();
     markFieldDirty(8);

@@ -16,7 +16,6 @@ import ly.logic.asset.Consume;
 import ly.logic.hero.module.HeroModule;
 import ly.logic.player.ModuleEnum;
 import ly.logic.player.Player;
-import ly.logic.resource.module.ResourceModule;
 import ly.net.GameHandlerContext;
 import ly.net.IGameController;
 import ly.proto.Cmd;
@@ -53,8 +52,6 @@ public class HeroController implements IGameController {
         Player player = context.player();
         HeroModule heroModule =
                 (HeroModule) player.getPlayerData().getModule(ModuleEnum.HERO_MODULE);
-        ResourceModule resourceModule =
-                (ResourceModule) player.getPlayerData().getModule(ModuleEnum.RESOURCE_MODULE);
 
         // 验证英雄存在
         PlayerHeroEntry hero = heroModule.getHero(request.getHeroUid());
@@ -121,8 +118,6 @@ public class HeroController implements IGameController {
         Player player = context.player();
         HeroModule heroModule =
                 (HeroModule) player.getPlayerData().getModule(ModuleEnum.HERO_MODULE);
-        ResourceModule resourceModule =
-                (ResourceModule) player.getPlayerData().getModule(ModuleEnum.RESOURCE_MODULE);
 
         // 验证英雄存在
         PlayerHeroEntry hero = heroModule.getHero(request.getHeroUid());
@@ -171,8 +166,6 @@ public class HeroController implements IGameController {
         Player player = context.player();
         HeroModule heroModule =
                 (HeroModule) player.getPlayerData().getModule(ModuleEnum.HERO_MODULE);
-        ResourceModule resourceModule =
-                (ResourceModule) player.getPlayerData().getModule(ModuleEnum.RESOURCE_MODULE);
 
         // 验证英雄存在
         PlayerHeroEntry hero = heroModule.getHero(request.getHeroUid());
@@ -242,11 +235,9 @@ public class HeroController implements IGameController {
         if (config == null) return ErrorMsg.ErrorCode.HERO_NOT_FOUND;
         if (config.heroDebris <= 0 || config.unlockFragments <= 0) return ErrorMsg.ErrorCode.PARAM_ERROR;
         if (module.getHeroList().size() >= module.getMaxHeroCount()) return ErrorMsg.ErrorCode.HERO_SLOT_FULL;
-        try (ly.db.PersistenceScope scope = ly.db.PersistenceScope.open()) {
-            if (!Consume.create(config.heroDebris, config.unlockFragments).isEnoughAndCost(player, ChangeReason.HERO_UNLOCK))
-                return ErrorMsg.ErrorCode.RESOURCE_NOT_ENOUGH;
-            Award.create().addHero(config.id).award(player, ChangeReason.HERO_UNLOCK);
-        }
+        if (!Consume.create(config.heroDebris, config.unlockFragments).isEnoughAndCost(player, ChangeReason.HERO_UNLOCK))
+            return ErrorMsg.ErrorCode.RESOURCE_NOT_ENOUGH;
+        Award.create().addHero(config.id).award(player, ChangeReason.HERO_UNLOCK);
         return ErrorMsg.ErrorCode.Ok;
     }
 

@@ -99,6 +99,7 @@ public final class PlayerModuleEntry extends AbstractEntry {
   public void setId(Long id) {
     checkPrimaryKeyChange(this.id, id);
     if (java.util.Objects.deepEquals(this.id, id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = id;
   }
 
@@ -108,6 +109,7 @@ public final class PlayerModuleEntry extends AbstractEntry {
 
   public void setPlayerId(Long playerId) {
     if (java.util.Objects.deepEquals(this.playerId, playerId)) { return; }
+    beforeChange(this, 1, this.playerId, (entry, old) -> entry.playerId = old);
     this.playerId = playerId;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -119,6 +121,7 @@ public final class PlayerModuleEntry extends AbstractEntry {
 
   public void setModuleId(Integer moduleId) {
     if (java.util.Objects.deepEquals(this.moduleId, moduleId)) { return; }
+    beforeChange(this, 2, this.moduleId, (entry, old) -> entry.moduleId = old);
     this.moduleId = moduleId;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -130,6 +133,7 @@ public final class PlayerModuleEntry extends AbstractEntry {
 
   public void setDataVersion(Integer dataVersion) {
     if (java.util.Objects.deepEquals(this.dataVersion, dataVersion)) { return; }
+    beforeChange(this, 3, this.dataVersion, (entry, old) -> entry.dataVersion = old);
     this.dataVersion = dataVersion;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -141,6 +145,7 @@ public final class PlayerModuleEntry extends AbstractEntry {
 
   public void setRevision(Long revision) {
     if (java.util.Objects.deepEquals(this.revision, revision)) { return; }
+    beforeChange(this, 4, this.revision, (entry, old) -> entry.revision = old);
     this.revision = revision;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -151,6 +156,7 @@ public final class PlayerModuleEntry extends AbstractEntry {
   }
 
   public void setModuleData(byte[] moduleData) {
+    beforeChange(this, 5, this.moduleData, (entry, old) -> entry.moduleData = old);
     this.moduleData = moduleData == null ? new byte[0] : Arrays.copyOf(moduleData, moduleData.length);
     autoAddCurVersion();
     markFieldDirty(4);
@@ -162,6 +168,7 @@ public final class PlayerModuleEntry extends AbstractEntry {
 
   public void setUpdateTime(LocalDateTime updateTime) {
     if (java.util.Objects.deepEquals(this.updateTime, updateTime)) { return; }
+    beforeChange(this, 6, this.updateTime, (entry, old) -> entry.updateTime = old);
     this.updateTime = updateTime;
     autoAddCurVersion();
     markFieldDirty(5);

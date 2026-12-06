@@ -61,10 +61,10 @@ public final class Consume {
 
     public boolean isEnoughAndCost(Player player, ChangeReason reason) {
         Objects.requireNonNull(reason);
-        try (ly.db.PersistenceScope scope = ly.db.PersistenceScope.open()) {
+        return ly.db.PersistenceScope.joinOrStartTransaction(() -> {
             if (!isEnough(player)) return false;
             ResourceModule module = resource(player);
-            for (var entry : amounts.entrySet()) {
+            for (Map.Entry<Integer, Long> entry : amounts.entrySet()) {
                 if (!module.deductResource(entry.getKey(), entry.getValue()))
                     throw new IllegalStateException("玩家资源在检查后变化，调用未遵守玩家线程归属");
             }
@@ -77,7 +77,7 @@ public final class Consume {
                                     reason,
                                     changes));
             return true;
-        }
+        });
     }
 
     static ResourceModule resource(Player player) {

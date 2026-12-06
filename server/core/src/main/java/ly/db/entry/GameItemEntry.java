@@ -84,6 +84,7 @@ public class GameItemEntry extends AbstractEntry {
  public void setId(Long Id) {
     checkPrimaryKeyChange(this.id, Id);
     if (java.util.Objects.deepEquals(this.id, Id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = Id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -93,6 +94,7 @@ public class GameItemEntry extends AbstractEntry {
   }
  public void setItemtype(Integer Itemtype) {
     if (java.util.Objects.deepEquals(this.itemType, Itemtype)) { return; }
+    beforeChange(this, 1, this.itemType, (entry, old) -> entry.itemType = old);
     this.itemType = Itemtype;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -102,6 +104,7 @@ public class GameItemEntry extends AbstractEntry {
   }
  public void setItemname(String Itemname) {
     if (java.util.Objects.deepEquals(this.itemName, Itemname)) { return; }
+    beforeChange(this, 2, this.itemName, (entry, old) -> entry.itemName = old);
     this.itemName = Itemname;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -111,6 +114,7 @@ public class GameItemEntry extends AbstractEntry {
   }
  public void setItemdesc(String Itemdesc) {
     if (java.util.Objects.deepEquals(this.itemDesc, Itemdesc)) { return; }
+    beforeChange(this, 3, this.itemDesc, (entry, old) -> entry.itemDesc = old);
     this.itemDesc = Itemdesc;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -120,6 +124,7 @@ public class GameItemEntry extends AbstractEntry {
   }
  public void setQuantity(Integer Quantity) {
     if (java.util.Objects.deepEquals(this.quantity, Quantity)) { return; }
+    beforeChange(this, 4, this.quantity, (entry, old) -> entry.quantity = old);
     this.quantity = Quantity;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -129,6 +134,7 @@ public class GameItemEntry extends AbstractEntry {
   }
  public void setOwnerid(Long Ownerid) {
     if (java.util.Objects.deepEquals(this.ownerId, Ownerid)) { return; }
+    beforeChange(this, 5, this.ownerId, (entry, old) -> entry.ownerId = old);
     this.ownerId = Ownerid;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -138,6 +144,7 @@ public class GameItemEntry extends AbstractEntry {
   }
  public void setAcquiretime(java.time.LocalDateTime Acquiretime) {
     if (java.util.Objects.deepEquals(this.acquireTime, Acquiretime)) { return; }
+    beforeChange(this, 6, this.acquireTime, (entry, old) -> entry.acquireTime = old);
     this.acquireTime = Acquiretime;
     autoAddCurVersion();
     markFieldDirty(6);
@@ -147,6 +154,7 @@ public class GameItemEntry extends AbstractEntry {
   }
  public void setExpiretime(java.time.LocalDateTime Expiretime) {
     if (java.util.Objects.deepEquals(this.expireTime, Expiretime)) { return; }
+    beforeChange(this, 7, this.expireTime, (entry, old) -> entry.expireTime = old);
     this.expireTime = Expiretime;
     autoAddCurVersion();
     markFieldDirty(7);
@@ -156,6 +164,7 @@ public class GameItemEntry extends AbstractEntry {
   }
  public void setItemlevel(Integer Itemlevel) {
     if (java.util.Objects.deepEquals(this.itemLevel, Itemlevel)) { return; }
+    beforeChange(this, 8, this.itemLevel, (entry, old) -> entry.itemLevel = old);
     this.itemLevel = Itemlevel;
     autoAddCurVersion();
     markFieldDirty(8);
@@ -165,6 +174,7 @@ public class GameItemEntry extends AbstractEntry {
   }
  public void setEnhancecount(Integer Enhancecount) {
     if (java.util.Objects.deepEquals(this.enhanceCount, Enhancecount)) { return; }
+    beforeChange(this, 9, this.enhanceCount, (entry, old) -> entry.enhanceCount = old);
     this.enhanceCount = Enhancecount;
     autoAddCurVersion();
     markFieldDirty(9);

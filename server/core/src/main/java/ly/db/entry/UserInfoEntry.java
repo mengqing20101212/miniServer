@@ -84,6 +84,7 @@ public class UserInfoEntry extends AbstractEntry {
  public void setId(Long Id) {
     checkPrimaryKeyChange(this.id, Id);
     if (java.util.Objects.deepEquals(this.id, Id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = Id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -93,6 +94,7 @@ public class UserInfoEntry extends AbstractEntry {
   }
  public void setUsername(String Username) {
     if (java.util.Objects.deepEquals(this.username, Username)) { return; }
+    beforeChange(this, 1, this.username, (entry, old) -> entry.username = old);
     this.username = Username;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -102,6 +104,7 @@ public class UserInfoEntry extends AbstractEntry {
   }
  public void setNickname(String Nickname) {
     if (java.util.Objects.deepEquals(this.nickname, Nickname)) { return; }
+    beforeChange(this, 2, this.nickname, (entry, old) -> entry.nickname = old);
     this.nickname = Nickname;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -111,6 +114,7 @@ public class UserInfoEntry extends AbstractEntry {
   }
  public void setEmail(String Email) {
     if (java.util.Objects.deepEquals(this.email, Email)) { return; }
+    beforeChange(this, 3, this.email, (entry, old) -> entry.email = old);
     this.email = Email;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -120,6 +124,7 @@ public class UserInfoEntry extends AbstractEntry {
   }
  public void setPhone(String Phone) {
     if (java.util.Objects.deepEquals(this.phone, Phone)) { return; }
+    beforeChange(this, 4, this.phone, (entry, old) -> entry.phone = old);
     this.phone = Phone;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -129,6 +134,7 @@ public class UserInfoEntry extends AbstractEntry {
   }
  public void setRegistertime(java.time.LocalDateTime Registertime) {
     if (java.util.Objects.deepEquals(this.registerTime, Registertime)) { return; }
+    beforeChange(this, 5, this.registerTime, (entry, old) -> entry.registerTime = old);
     this.registerTime = Registertime;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -138,6 +144,7 @@ public class UserInfoEntry extends AbstractEntry {
   }
  public void setLastlogintime(java.time.LocalDateTime Lastlogintime) {
     if (java.util.Objects.deepEquals(this.lastLoginTime, Lastlogintime)) { return; }
+    beforeChange(this, 6, this.lastLoginTime, (entry, old) -> entry.lastLoginTime = old);
     this.lastLoginTime = Lastlogintime;
     autoAddCurVersion();
     markFieldDirty(6);
@@ -147,6 +154,7 @@ public class UserInfoEntry extends AbstractEntry {
   }
  public void setLevel(Integer Level) {
     if (java.util.Objects.deepEquals(this.level, Level)) { return; }
+    beforeChange(this, 7, this.level, (entry, old) -> entry.level = old);
     this.level = Level;
     autoAddCurVersion();
     markFieldDirty(7);
@@ -156,6 +164,7 @@ public class UserInfoEntry extends AbstractEntry {
   }
  public void setExp(Integer Exp) {
     if (java.util.Objects.deepEquals(this.exp, Exp)) { return; }
+    beforeChange(this, 8, this.exp, (entry, old) -> entry.exp = old);
     this.exp = Exp;
     autoAddCurVersion();
     markFieldDirty(8);
@@ -165,6 +174,7 @@ public class UserInfoEntry extends AbstractEntry {
   }
  public void setStatus(Integer Status) {
     if (java.util.Objects.deepEquals(this.status, Status)) { return; }
+    beforeChange(this, 9, this.status, (entry, old) -> entry.status = old);
     this.status = Status;
     autoAddCurVersion();
     markFieldDirty(9);

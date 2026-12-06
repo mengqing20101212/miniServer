@@ -82,6 +82,7 @@ public class PlayerEntry extends AbstractEntry {
  public void setId(Long Id) {
     checkPrimaryKeyChange(this.id, Id);
     if (java.util.Objects.deepEquals(this.id, Id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = Id;
     autoAddCurVersion();
     markFieldDirty(0);
@@ -91,6 +92,7 @@ public class PlayerEntry extends AbstractEntry {
   }
  public void setName(String Name) {
     if (java.util.Objects.deepEquals(this.name, Name)) { return; }
+    beforeChange(this, 1, this.name, (entry, old) -> entry.name = old);
     this.name = Name;
     autoAddCurVersion();
     markFieldDirty(1);
@@ -100,6 +102,7 @@ public class PlayerEntry extends AbstractEntry {
   }
  public void setCreatetime(java.time.LocalDateTime Createtime) {
     if (java.util.Objects.deepEquals(this.createTime, Createtime)) { return; }
+    beforeChange(this, 2, this.createTime, (entry, old) -> entry.createTime = old);
     this.createTime = Createtime;
     autoAddCurVersion();
     markFieldDirty(2);
@@ -109,6 +112,7 @@ public class PlayerEntry extends AbstractEntry {
   }
  public void setLogintime(java.time.LocalDateTime Logintime) {
     if (java.util.Objects.deepEquals(this.loginTime, Logintime)) { return; }
+    beforeChange(this, 3, this.loginTime, (entry, old) -> entry.loginTime = old);
     this.loginTime = Logintime;
     autoAddCurVersion();
     markFieldDirty(3);
@@ -118,6 +122,7 @@ public class PlayerEntry extends AbstractEntry {
   }
  public void setLogouttime(java.time.LocalDateTime Logouttime) {
     if (java.util.Objects.deepEquals(this.logoutTime, Logouttime)) { return; }
+    beforeChange(this, 4, this.logoutTime, (entry, old) -> entry.logoutTime = old);
     this.logoutTime = Logouttime;
     autoAddCurVersion();
     markFieldDirty(4);
@@ -127,6 +132,7 @@ public class PlayerEntry extends AbstractEntry {
   }
  public void setLevel(Integer Level) {
     if (java.util.Objects.deepEquals(this.level, Level)) { return; }
+    beforeChange(this, 5, this.level, (entry, old) -> entry.level = old);
     this.level = Level;
     autoAddCurVersion();
     markFieldDirty(5);
@@ -136,6 +142,7 @@ public class PlayerEntry extends AbstractEntry {
   }
  public void setViplevel(Integer Viplevel) {
     if (java.util.Objects.deepEquals(this.vipLevel, Viplevel)) { return; }
+    beforeChange(this, 6, this.vipLevel, (entry, old) -> entry.vipLevel = old);
     this.vipLevel = Viplevel;
     autoAddCurVersion();
     markFieldDirty(6);
@@ -145,6 +152,7 @@ public class PlayerEntry extends AbstractEntry {
   }
  public void setGuidid(Long Guidid) {
     if (java.util.Objects.deepEquals(this.guidId, Guidid)) { return; }
+    beforeChange(this, 7, this.guidId, (entry, old) -> entry.guidId = old);
     this.guidId = Guidid;
     autoAddCurVersion();
     markFieldDirty(8);
@@ -154,6 +162,7 @@ public class PlayerEntry extends AbstractEntry {
   }
  public void setAccount(String Account) {
     if (java.util.Objects.deepEquals(this.account, Account)) { return; }
+    beforeChange(this, 8, this.account, (entry, old) -> entry.account = old);
     this.account = Account;
     autoAddCurVersion();
     markFieldDirty(9);

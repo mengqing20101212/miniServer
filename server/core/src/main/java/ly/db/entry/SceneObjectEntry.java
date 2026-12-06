@@ -97,6 +97,7 @@ public final class SceneObjectEntry extends AbstractEntry {
   public void setId(Long id) {
     checkPrimaryKeyChange(this.id, id);
     if (java.util.Objects.deepEquals(this.id, id)) { return; }
+    beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
     this.id = id;
   }
 
@@ -106,6 +107,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setSceneId(String sceneId) {
     if (java.util.Objects.deepEquals(this.sceneId, sceneId)) { return; }
+    beforeChange(this, 1, this.sceneId, (entry, old) -> entry.sceneId = old);
     this.sceneId = sceneId;
     changed(0);
   }
@@ -116,6 +118,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setObjectId(Long objectId) {
     if (java.util.Objects.deepEquals(this.objectId, objectId)) { return; }
+    beforeChange(this, 2, this.objectId, (entry, old) -> entry.objectId = old);
     this.objectId = objectId;
     changed(1);
   }
@@ -126,6 +129,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setObjectType(Integer objectType) {
     if (java.util.Objects.deepEquals(this.objectType, objectType)) { return; }
+    beforeChange(this, 3, this.objectType, (entry, old) -> entry.objectType = old);
     this.objectType = objectType;
     changed(2);
   }
@@ -136,6 +140,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setOwnerId(Long ownerId) {
     if (java.util.Objects.deepEquals(this.ownerId, ownerId)) { return; }
+    beforeChange(this, 4, this.ownerId, (entry, old) -> entry.ownerId = old);
     this.ownerId = ownerId;
     changed(3);
   }
@@ -146,6 +151,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setX(Integer x) {
     if (java.util.Objects.deepEquals(this.x, x)) { return; }
+    beforeChange(this, 5, this.x, (entry, old) -> entry.x = old);
     this.x = x;
     changed(4);
   }
@@ -156,6 +162,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setY(Integer y) {
     if (java.util.Objects.deepEquals(this.y, y)) { return; }
+    beforeChange(this, 6, this.y, (entry, old) -> entry.y = old);
     this.y = y;
     changed(5);
   }
@@ -166,6 +173,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setStateVersion(Integer stateVersion) {
     if (java.util.Objects.deepEquals(this.stateVersion, stateVersion)) { return; }
+    beforeChange(this, 7, this.stateVersion, (entry, old) -> entry.stateVersion = old);
     this.stateVersion = stateVersion;
     changed(6);
   }
@@ -176,6 +184,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setDataTagMask(Long dataTagMask) {
     if (java.util.Objects.deepEquals(this.dataTagMask, dataTagMask)) { return; }
+    beforeChange(this, 8, this.dataTagMask, (entry, old) -> entry.dataTagMask = old);
     this.dataTagMask = dataTagMask;
     changed(7);
   }
@@ -185,6 +194,7 @@ public final class SceneObjectEntry extends AbstractEntry {
   }
 
   public void setStateData(byte[] stateData) {
+    beforeChange(this, 9, this.stateData, (entry, old) -> entry.stateData = old);
     this.stateData = stateData == null ? new byte[0] : Arrays.copyOf(stateData, stateData.length);
     changed(8);
   }
@@ -195,6 +205,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setDataVersion(Integer dataVersion) {
     if (java.util.Objects.deepEquals(this.dataVersion, dataVersion)) { return; }
+    beforeChange(this, 10, this.dataVersion, (entry, old) -> entry.dataVersion = old);
     this.dataVersion = dataVersion;
     changed(9);
   }
@@ -205,6 +216,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setRevision(Long revision) {
     if (java.util.Objects.deepEquals(this.revision, revision)) { return; }
+    beforeChange(this, 11, this.revision, (entry, old) -> entry.revision = old);
     this.revision = revision;
     changed(10);
   }
@@ -215,6 +227,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setDeleted(Integer deleted) {
     if (java.util.Objects.deepEquals(this.deleted, deleted)) { return; }
+    beforeChange(this, 12, this.deleted, (entry, old) -> entry.deleted = old);
     this.deleted = deleted;
     changed(11);
   }
@@ -225,6 +238,7 @@ public final class SceneObjectEntry extends AbstractEntry {
 
   public void setUpdateTime(LocalDateTime updateTime) {
     if (java.util.Objects.deepEquals(this.updateTime, updateTime)) { return; }
+    beforeChange(this, 13, this.updateTime, (entry, old) -> entry.updateTime = old);
     this.updateTime = updateTime;
     changed(12);
   }

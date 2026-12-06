@@ -15,14 +15,14 @@ import ly.logic.player.AbstractModule;
 import ly.logic.player.event.PlayerEventParam;
 import ly.logic.player.event.PlayerEventType;
 
-import java.util.ArrayList;
+import ly.db.TransactionList;
 import java.util.Collections;
 import java.util.List;
 
 /** 英雄记录独立保存，模块 Blob 只保存容量等少量状态。 */
 @ProtobufClass
 public class HeroModule extends AbstractModule {
-    @Ignore private final List<PlayerHeroEntry> heroes = new ArrayList<>();
+    @Ignore private final List<PlayerHeroEntry> heroes = new TransactionList<>();
 
     @Protobuf(fieldType = FieldType.INT32, order = 1, required = false)
     private int maxHeroCount = 100;
@@ -37,6 +37,10 @@ public class HeroModule extends AbstractModule {
         }
         if (maxHeroCount == value) {
             return;
+        }
+        if (ly.db.PersistenceScope.isTransactionActive()) {
+            int previous = maxHeroCount;
+            ly.db.PersistenceScope.recordUndo(() -> maxHeroCount = previous);
         }
         maxHeroCount = value;
         markModuleDataDirty();

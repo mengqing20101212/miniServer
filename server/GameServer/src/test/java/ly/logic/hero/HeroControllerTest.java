@@ -125,6 +125,29 @@ public class HeroControllerTest {
         return PlayerDataTestFactory.create(entry);
     }
 
+    @Test
+    public void rollbackRestoresHeroesCapacityAndPendingResourcePush() {
+        PlayerHeroEntry first = heroModule.addHero(validHeroId(0));
+        PlayerHeroEntry second = heroModule.addHero(validHeroId(1));
+        int capacity = heroModule.getMaxHeroCount();
+        try (PersistenceScope scope = PersistenceScope.open()) {
+            resourceModule.addResource(ResourceType.GOLD, 7);
+            assertFalse(PersistenceScope.runTransaction(() -> {
+                heroModule.removeHero(first.getId());
+                heroModule.setMaxHeroCount(2);
+                Award.create(ResourceType.GOLD, 12).addHero(validHeroId(2))
+                        .award(mockPlayer, ChangeReason.QUEST_REWARD);
+                return false;
+            }));
+        }
+        assertEquals(List.of(first, second), heroModule.getHeroList());
+        assertEquals(capacity, heroModule.getMaxHeroCount());
+        assertNull(mockGamePlayer.getSentMessage(Cmd.CMD.SC_HeroList_VALUE));
+        ly.proto.Resource.SC_ResourceChange push = (ly.proto.Resource.SC_ResourceChange)
+                mockGamePlayer.getSentMessage(Cmd.CMD.SC_ResourceChange_VALUE).message;
+        assertEquals(7L, push.getChangesOrThrow(ResourceType.GOLD));
+    }
+
     @Test public void awardingHeroesPushesTheOwnedListAfterSaveWithoutClientQuery() {
         heroModule.addHero(validHeroId(0));
         try (PersistenceScope scope = PersistenceScope.open()) {
@@ -572,6 +595,7 @@ public class HeroControllerTest {
             int cmd = packet.getCmd();
             // 下行包 cmd 使用 SC_ 枚举值
             if (cmd == Cmd.CMD.SC_ErrorCode_VALUE) return ErrorMsg.scErrorCode.parseFrom(data);
+            if (cmd == Cmd.CMD.SC_ResourceChange_VALUE) return ly.proto.Resource.SC_ResourceChange.parseFrom(data);
             if (cmd == Cmd.CMD.SC_HeroList_VALUE) return Hero.SC_HeroList.parseFrom(data);
             if (cmd == Cmd.CMD.SC_HeroLevelUp_VALUE) return Hero.SC_HeroLevelUp.parseFrom(data);
             if (cmd == Cmd.CMD.SC_HeroStarUp_VALUE) return Hero.SC_HeroStarUp.parseFrom(data);

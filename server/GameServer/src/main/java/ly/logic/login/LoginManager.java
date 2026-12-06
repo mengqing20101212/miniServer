@@ -69,6 +69,14 @@ public class LoginManager {
                 task.callId);
     }
 
+    private static void executePlayerTask(Player player, Consumer<Player> action) {
+        boolean committed = PersistenceScope.runTransaction(() -> {
+            action.accept(player);
+            return true;
+        });
+        if (!committed) throw new IllegalStateException("玩家任务已回滚");
+    }
+
     /** 离线读档与登录在同一个队列交接，在线资产变更仍由玩家自己的 FIFO 执行。 */
     public CompletableFuture<Void> runPlayerTask(long playerId, Consumer<Player> action) {
         CompletableFuture<Void> done = new CompletableFuture<>();
@@ -77,14 +85,12 @@ public class LoginManager {
                 Player online = PlayerManager.getInstance().getOnlinePlayer(playerId);
                 if (online == null) {
                     Player offline = PlayerManager.getInstance().getPlayerByDB(playerId);
-                    try (PersistenceScope scope = PersistenceScope.open()) {
-                        action.accept(offline);
-                    }
+                    executePlayerTask(offline, action);
                     done.complete(null);
                     return;
                 }
                 PlayerCoroutineTask<Void> work = new PlayerCoroutineTask<>(0, playerId, "玩家返程结算", player -> {
-                    action.accept(player);
+                    executePlayerTask(player, action);
                     PersistenceScope.flushCurrent();
                     return null;
                 });

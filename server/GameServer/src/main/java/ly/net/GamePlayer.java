@@ -13,6 +13,8 @@ import ly.logic.player.event.PlayerEventParam;
 import ly.net.packet.MessagePacket;
 import ly.net.packet.MessagePacketFactory;
 import ly.proto.Cmd;
+import ly.db.PersistenceScope;
+import com.google.protobuf.Descriptors;
 import ly.proto.ErrorMsg;
 import ly.proto.Server;
 import ly.utils.CommonUtils;
@@ -257,13 +259,18 @@ public class GamePlayer {
             }
             long now = System.currentTimeMillis();
             PlayerThreadContext.enter(player.getPlayerId());
-            try (ly.db.PersistenceScope persistence = ly.db.PersistenceScope.open()) {
+            try {
                 if (workItem.getType() == GamePlayerWorkItem.Type.PACKET) {
+                    // 路由统一管理包级事务，避免每个上行包重复创建保存作用域。
                     processPacket(workItem.getPacket());
-                } else if (workItem.getType() == GamePlayerWorkItem.Type.EVENT) {
-                    processEvent(workItem.getEvent());
-                } else if (workItem.getType() == GamePlayerWorkItem.Type.COROUTINE) {
-                    processCoroutine(workItem.getCoroutineTask());
+                } else {
+                    try (PersistenceScope persistence = PersistenceScope.open()) {
+                        if (workItem.getType() == GamePlayerWorkItem.Type.EVENT) {
+                            processEvent(workItem.getEvent());
+                        } else if (workItem.getType() == GamePlayerWorkItem.Type.COROUTINE) {
+                            processCoroutine(workItem.getCoroutineTask());
+                        }
+                    }
                 }
             } finally {
                 PlayerThreadContext.exit();
@@ -380,7 +387,7 @@ public class GamePlayer {
         if (lastClientCmd == 0) {
             MessagePacket packet = MessagePacketFactory.createMessagePacket(playerId, cmd, message, 0,
                     0);
-            session.addSendPacket(packet);
+            sendResponse(message, packet);
             return;
         }
 
@@ -396,7 +403,7 @@ public class GamePlayer {
                 builder,
                 0,
                 0);
-        session.addSendPacket(packet);
+        sendResponse(message, packet);
         LoggerDef.NetLogger.info(
                 "[Gate2GameRpc] send to gate, playerId={}, cmd={}, clientReqSeq={}, clientSid={}, callId={}",
                 playerId,
@@ -404,6 +411,26 @@ public class GamePlayer {
                 lastClientReqSeq,
                 lastClientSid,
                 lastCallId);
+    }
+
+    private void sendResponse(com.google.protobuf.AbstractMessage message, MessagePacket packet) {
+        if (!PersistenceScope.isTransactionActive()) {
+            session.addSendPacket(packet);
+            return;
+        }
+        // 在请求上下文清理前封好 sid 和 callId，保存成功后才入发送队列。
+        PersistenceScope.sendAfterTransaction(isErrorResponse(message), () -> session.addSendPacket(packet));
+    }
+
+    private static boolean isErrorResponse(com.google.protobuf.AbstractMessage message) {
+        if (message instanceof ErrorMsg.scErrorCode error) {
+            return error.getErrorCode() != ErrorMsg.ErrorCode.Ok;
+        }
+        Descriptors.FieldDescriptor result = message.getDescriptorForType().findFieldByName("result");
+        return result != null && !result.isRepeated()
+                && result.getType() == Descriptors.FieldDescriptor.Type.ENUM
+                && result.getEnumType() == ErrorMsg.ErrorCode.getDescriptor()
+                && ((Descriptors.EnumValueDescriptor) message.getField(result)).getNumber() != ErrorMsg.ErrorCode.Ok_VALUE;
     }
 
     private Object getAccount() {

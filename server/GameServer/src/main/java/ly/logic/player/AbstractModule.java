@@ -82,6 +82,9 @@ public abstract class AbstractModule implements IModule, IPlayerEvent {
         if (!usesBlobPersistence()) {
             return;
         }
+        if (!moduleDataDirty && ly.db.PersistenceScope.isTransactionActive()) {
+            ly.db.PersistenceScope.recordUndo(() -> moduleDataDirty = false);
+        }
         moduleDataDirty = true;
         if (player != null && player.getPlayerData() != null) {
             player.getPlayerData().schedulePersistenceFlush();

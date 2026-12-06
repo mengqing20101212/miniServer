@@ -32,6 +32,7 @@ public final class PlayerResourceEntry extends AbstractEntry {
 
     public void setId(Long value) {
         checkPrimaryKeyChange(id, value);
+        beforeChange(this, 0, this.id, (entry, old) -> entry.id = old);
         id = value;
     }
 
@@ -44,6 +45,7 @@ public final class PlayerResourceEntry extends AbstractEntry {
         if (java.util.Objects.equals(playerId, value)) {
             return;
         }
+        beforeChange(this, 1, this.playerId, (entry, old) -> entry.playerId = old);
         autoAddCurVersion();
         playerId = value;
         markFieldDirty(0);
@@ -58,6 +60,7 @@ public final class PlayerResourceEntry extends AbstractEntry {
         if (java.util.Objects.equals(resourceType, value)) {
             return;
         }
+        beforeChange(this, 2, this.resourceType, (entry, old) -> entry.resourceType = old);
         autoAddCurVersion();
         resourceType = value;
         markFieldDirty(1);
@@ -71,6 +74,7 @@ public final class PlayerResourceEntry extends AbstractEntry {
         if (java.util.Objects.equals(amount, value)) {
             return;
         }
+        beforeChange(this, 3, this.amount, (entry, old) -> entry.amount = old);
         autoAddCurVersion();
         amount = value;
         markFieldDirty(2);

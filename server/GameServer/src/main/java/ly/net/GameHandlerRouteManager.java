@@ -6,6 +6,7 @@ import java.util.Map;
 import com.google.protobuf.AbstractMessage;
 
 import ly.LoggerDef;
+import ly.db.PersistenceScope;
 import ly.ProtoMessageFactory;
 import ly.logic.player.Player;
 import ly.logic.player.PlayerManager;
@@ -104,16 +105,6 @@ public class GameHandlerRouteManager extends HandlerRouterManager {
     }
 
     public static boolean execute(Player player, int cmd, int seq, int sid, AbstractMessage req) {
-        // 检查请求类型是否匹配
-        // Class<? extends AbstractMessage> expectedType =
-        // instance.protoClassMap.get(cmd);
-        // if (expectedType == null || !expectedType.isInstance(request)) {
-        // LoggerDef.SystemLogger.error("execute cmd={} fail, request type mismatch:
-        // expected={}, actual={}",
-        // cmd, expectedType == null ? "unknown" : expectedType.getName(),
-        // request.getClass().getName());
-        // return false;
-        // }
         GameHandlerRouter<?> router = instance.gameHandlerRouterMap.get(cmd);
         MessagePacket packet = MessagePacketFactory.createMessagePacket(player.getPlayerId(), cmd, req,
                 seq, sid);
@@ -123,8 +114,11 @@ public class GameHandlerRouteManager extends HandlerRouterManager {
             // 进行安全的类型转换和调用
             @SuppressWarnings("unchecked")
             GameHandlerRouter<AbstractMessage> typedRouter = (GameHandlerRouter<AbstractMessage>) router;
-            typedRouter.execute(context, req);
-            return true;
+            // 必须在路由捕获异常之前退出事务，否则失败请求也会被当成正常返回。
+            return PersistenceScope.runTransaction(() -> {
+                typedRouter.execute(context, req);
+                return true;
+            });
         } catch (Throwable e) {
             LoggerDef.SystemLogger.error("execute cmd={} error", cmd, e);
             return false;
